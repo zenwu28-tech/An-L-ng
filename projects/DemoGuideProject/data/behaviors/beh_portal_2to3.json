@@ -1,0 +1,28 @@
+{
+  "behaviorId": "beh_portal_2to3",
+  "name": "Portal Platformer -> 2.5D",
+  "pages": [
+    {
+      "pageIndex": 0,
+      "name": "Transfer",
+      "conditions": [],
+      "triggers": [
+        {
+          "triggerType": "OnCollide",
+          "filterTag": "player",
+          "executionMode": "Coroutine",
+          "commands": [
+            {
+              "id": "p23_1",
+              "type": "TransferPlayer",
+              "targetMapId": "guide_03_brawler_25d",
+              "targetX": 128,
+              "targetY": 320,
+              "useFade": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

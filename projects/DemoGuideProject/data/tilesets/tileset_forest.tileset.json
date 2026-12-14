@@ -1,0 +1,68 @@
+{
+  "id": "tileset_forest",
+  "name": "Forest & Ruins Tileset",
+  "tileSize": 32,
+  "imagePath": "assets/tilesets/forest_tileset.png",
+  "columns": 8,
+  "rows": 4,
+  "tiles": [
+    {
+      "id": 0,
+      "name": "Meadow Grass",
+      "color": "#3b7d4f",
+      "borderColor": "#275736",
+      "passable": true,
+      "terrainTag": "Nature",
+      "autoTileGroup": 1,
+      "collisionBitmask": 0
+    },
+    {
+      "id": 1,
+      "name": "Dirt Road",
+      "color": "#9c754d",
+      "borderColor": "#6d4f32",
+      "passable": true,
+      "terrainTag": "Road",
+      "autoTileGroup": 2,
+      "collisionBitmask": 0
+    },
+    {
+      "id": 2,
+      "name": "Deep Water",
+      "color": "#2b6cb0",
+      "borderColor": "#1e4e82",
+      "passable": false,
+      "terrainTag": "Water",
+      "autoTileGroup": 3,
+      "collisionBitmask": 15,
+      "animated": true,
+      "animFps": 3,
+      "animColors": [
+        "#2b6cb0",
+        "#3182ce",
+        "#2563eb",
+        "#38bdf8"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Stone Wall",
+      "color": "#586475",
+      "borderColor": "#374151",
+      "passable": false,
+      "terrainTag": "Wall",
+      "autoTileGroup": 4,
+      "collisionBitmask": 15
+    },
+    {
+      "id": 4,
+      "name": "Wood Planks",
+      "color": "#825736",
+      "borderColor": "#573922",
+      "passable": true,
+      "terrainTag": "Interior",
+      "autoTileGroup": 5,
+      "collisionBitmask": 0
+    }
+  ]
+}

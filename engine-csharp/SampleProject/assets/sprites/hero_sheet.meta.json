@@ -1,0 +1,14 @@
+{
+  "assetId": "spr_hero_sheet",
+  "imagePath": "assets/sprites/hero_sheet.png",
+  "assetType": "SpriteSheet",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "columns": 4,
+  "rows": 2,
+  "clips": [
+    { "clipId": "clip_hero_idle", "name": "Hero Idle", "startFrame": 0, "endFrame": 3, "fps": 6, "loop": true },
+    { "clipId": "clip_slime_idle", "name": "Slime Bounce", "startFrame": 4, "endFrame": 7, "fps": 8, "loop": true },
+    { "clipId": "clip_totem_fire", "name": "Totem Pulse", "startFrame": 0, "endFrame": 2, "fps": 4, "loop": true }
+  ]
+}

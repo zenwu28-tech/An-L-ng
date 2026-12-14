@@ -1,0 +1,16 @@
+{
+  "gameTitle": "MakerForge Engine Guide",
+  "startMapId": "map_01",
+  "windowSkin": "DarkSlate",
+  "windowBgColor": "#0b1222",
+  "windowBorderColor": "#60a5fa",
+  "windowOpacity": 94,
+  "textColor": "#f1f5f9",
+  "accentColor": "#fbbf24",
+  "showHudHp": true,
+  "showHudGold": true,
+  "startingHp": 100,
+  "startingGold": 0,
+  "bgmVolume": 75,
+  "sfxVolume": 90
+}

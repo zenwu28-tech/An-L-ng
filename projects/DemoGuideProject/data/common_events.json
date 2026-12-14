@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ce_guide_heal",
+    "name": "Guide Common Event: Quick Heal",
+    "trigger": "None",
+    "switchKey": "",
+    "commands": [
+      {
+        "id": "ce_g_1",
+        "type": "PlaySE",
+        "audioId": "assets/audio/sfx/heal.wav",
+        "volume": 0.85
+      },
+      {
+        "id": "ce_g_2",
+        "type": "ControlVariables",
+        "variableKey": "player_hp",
+        "operation": "Add",
+        "operandType": "Constant",
+        "value": "25"
+      },
+      {
+        "id": "ce_g_3",
+        "type": "ShowText",
+        "speaker": "Common Event",
+        "text": "Common Event tái sử dụng được gọi từ bất kỳ Behavior hoặc Cutscene nào!",
+        "position": "Bottom",
+        "typewriterSpeed": 48
+      }
+    ]
+  }
+]

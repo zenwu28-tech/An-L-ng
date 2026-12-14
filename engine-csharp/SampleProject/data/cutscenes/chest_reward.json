@@ -1,0 +1,83 @@
+{
+  "scriptId": "cutscene_chest_reward",
+  "name": "Treasure Chest Dynamic Reward",
+  "description": "Reusable cutscene script parameterized by $itemId, $amount, and $bonusGold.",
+  "parameters": {
+    "itemId": "item_healing_herb",
+    "amount": "2",
+    "bonusGold": "50"
+  },
+  "commands": [
+    {
+      "type": "PlaySE",
+      "audioId": "assets/audio/sfx/chest_open.wav",
+      "volume": 0.9,
+      "pitch": 1.0
+    },
+    {
+      "type": "FlashScreen",
+      "color": "#fef08a",
+      "duration": 0.25,
+      "waitForCompletion": false
+    },
+    {
+      "type": "IfCondition",
+      "sourceType": "Variable",
+      "key": "chest_opened_count",
+      "operator": "GreaterOrEqual",
+      "compareValue": "3",
+      "thenCommands": [
+        {
+          "type": "ControlVariables",
+          "variableKey": "gold",
+          "operation": "Add",
+          "operandType": "Constant",
+          "value": "100"
+        },
+        {
+          "type": "ShowText",
+          "speaker": "Ancient Chest",
+          "faceId": "icon_16",
+          "position": "Bottom",
+          "typewriterSpeed": 45,
+          "text": "Treasure Hunter Bonus! Received $amount x $itemId and 100 bonus Gold!"
+        }
+      ],
+      "elseCommands": [
+        {
+          "type": "ControlVariables",
+          "variableKey": "gold",
+          "operation": "Add",
+          "operandType": "Arg",
+          "value": "$bonusGold"
+        },
+        {
+          "type": "ControlVariables",
+          "variableKey": "item_$itemId",
+          "operation": "Add",
+          "operandType": "Arg",
+          "value": "$amount"
+        },
+        {
+          "type": "ShowText",
+          "speaker": "Ancient Chest",
+          "faceId": "icon_4",
+          "position": "Bottom",
+          "typewriterSpeed": 45,
+          "text": "Obtained $amount x [$itemId] and $bonusGold Gold!"
+        }
+      ]
+    },
+    {
+      "type": "ControlVariables",
+      "variableKey": "chest_opened_count",
+      "operation": "Add",
+      "operandType": "Constant",
+      "value": "1"
+    },
+    {
+      "type": "CallCommonEvent",
+      "commonEventId": "ce_unlock_dash_reward"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "behaviorId": "beh_portal_1to2",
+  "name": "Portal Hub -> Platformer",
+  "pages": [
+    {
+      "pageIndex": 0,
+      "name": "Transfer",
+      "conditions": [],
+      "triggers": [
+        {
+          "triggerType": "OnCollide",
+          "filterTag": "player",
+          "executionMode": "Coroutine",
+          "commands": [
+            {
+              "id": "p12_1",
+              "type": "TransferPlayer",
+              "targetMapId": "guide_02_platformer",
+              "targetX": 96,
+              "targetY": 416,
+              "useFade": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

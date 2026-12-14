@@ -1,0 +1,32 @@
+{
+  "scriptId": "skill_fireball_logic",
+  "name": "Fireball Volley Logic",
+  "description": "Reusable projectile burst logic parameterized by $speed and $damage.",
+  "parameters": {
+    "speed": "210",
+    "damage": "15"
+  },
+  "commands": [
+    {
+      "type": "PlaySE",
+      "audioId": "assets/audio/sfx/slash.wav",
+      "volume": 0.75,
+      "pitch": 1.15
+    },
+    {
+      "type": "SpawnEntity",
+      "prefabId": "prefab_fireball",
+      "spawnOffsetX": -18,
+      "spawnOffsetY": 6,
+      "initialVelocityX": -210,
+      "initialVelocityY": 0
+    },
+    {
+      "type": "ShakeScreen",
+      "power": 3.5,
+      "speed": 22,
+      "duration": 0.18,
+      "waitForCompletion": false
+    }
+  ]
+}

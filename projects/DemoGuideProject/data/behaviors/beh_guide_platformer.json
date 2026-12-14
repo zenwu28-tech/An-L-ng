@@ -1,0 +1,35 @@
+{
+  "behaviorId": "beh_guide_platformer",
+  "name": "Guide: 2D Platformer & Run-Gun",
+  "pages": [
+    {
+      "pageIndex": 0,
+      "name": "Platformer Physics Tips",
+      "conditions": [],
+      "triggers": [
+        {
+          "triggerType": "OnInteract",
+          "executionMode": "Coroutine",
+          "commands": [
+            {
+              "id": "g_plat_1",
+              "type": "ShowText",
+              "speaker": "Hướng dẫn Đi cảnh & Bắn súng 2D",
+              "text": "Map này dùng chế độ SidePlatformer2D với trọng lực Y=980, Coyote Time (0.12s), Jump Buffer (0.14s) và Double Jump (nhấn Space 2 lần).",
+              "position": "Bottom",
+              "typewriterSpeed": 48
+            },
+            {
+              "id": "g_plat_2",
+              "type": "ShowText",
+              "speaker": "Mẹo Run & Gun (Contra)",
+              "text": "Bật kit Run & Gun trong Plugins (F10) để bắn đạn 8 hướng theo phím W/A/S/D bằng phím J hoặc K.",
+              "position": "Bottom",
+              "typewriterSpeed": 48
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

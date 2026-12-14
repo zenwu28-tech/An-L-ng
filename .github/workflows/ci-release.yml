@@ -1,0 +1,84 @@
+name: MakerForge 2D CI & Release Verification
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  web-and-migration:
+    name: Web Studio Build, Lint & Migration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck (lint)
+        run: npm run lint
+
+      - name: Web production build
+        run: npm run build
+
+      - name: Verify v1 -> v2 migration & Save Contract v2
+        run: npm run verify:migration
+
+  native-csharp-verify:
+    name: Native C# (.NET 8) Debug, Release & Standalone Publish
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore NuGet packages
+        run: dotnet restore engine-csharp/MakerForge2D.csproj
+
+      - name: Native Debug build
+        run: dotnet build engine-csharp/MakerForge2D.csproj -c Debug --no-restore
+
+      - name: Native Release build
+        run: dotnet build engine-csharp/MakerForge2D.csproj -c Release --no-restore
+
+      - name: Windows Standalone Single-File Publish (Game.exe)
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          dotnet publish engine-csharp/MakerForge2D.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:AssemblyName=Game `
+            -o artifacts/win-x64
+          if (!(Test-Path "artifacts/win-x64/Game.exe")) {
+            throw "Expected artifacts/win-x64/Game.exe to be produced."
+          }
+          if (!(Test-Path "artifacts/win-x64/SampleProject/project.json")) {
+            throw "Expected artifacts/win-x64/SampleProject/project.json to be copied."
+          }
+
+      - name: Upload Windows Standalone Release Artifact
+        if: matrix.os == 'windows-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: MakerForge2D-win-x64-standalone
+          path: artifacts/win-x64

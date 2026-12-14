@@ -1,0 +1,40 @@
+{
+  "filePath": "data/cutscenes/guide_reward.json",
+  "scriptId": "cutscene_guide_reward",
+  "name": "Guide Cutscene (CallJson)",
+  "description": "Cutscene JSON mẫu minh họa tham số $rewardGold và hiệu ứng Flash + SFX.",
+  "parameters": {
+    "rewardGold": "150"
+  },
+  "commands": [
+    {
+      "id": "gj_1",
+      "type": "PlaySE",
+      "audioId": "assets/audio/sfx/chest_open.wav",
+      "volume": 0.9
+    },
+    {
+      "id": "gj_2",
+      "type": "FlashScreen",
+      "color": "#fde047",
+      "duration": 0.2,
+      "waitForCompletion": false
+    },
+    {
+      "id": "gj_3",
+      "type": "ControlVariables",
+      "variableKey": "gold",
+      "operation": "Add",
+      "operandType": "Arg",
+      "value": "$rewardGold"
+    },
+    {
+      "id": "gj_4",
+      "type": "ShowText",
+      "speaker": "Cutscene JSON",
+      "text": "Nhận +$rewardGold Gold từ CallJson (data/cutscenes/guide_reward.json)!",
+      "position": "Bottom",
+      "typewriterSpeed": 48
+    }
+  ]
+}

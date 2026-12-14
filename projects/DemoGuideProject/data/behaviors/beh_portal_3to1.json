@@ -1,0 +1,28 @@
+{
+  "behaviorId": "beh_portal_3to1",
+  "name": "Portal 2.5D -> Hub",
+  "pages": [
+    {
+      "pageIndex": 0,
+      "name": "Transfer",
+      "conditions": [],
+      "triggers": [
+        {
+          "triggerType": "OnCollide",
+          "filterTag": "player",
+          "executionMode": "Coroutine",
+          "commands": [
+            {
+              "id": "p31_1",
+              "type": "TransferPlayer",
+              "targetMapId": "guide_01_hub",
+              "targetX": 96,
+              "targetY": 264,
+              "useFade": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

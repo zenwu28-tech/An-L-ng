@@ -1,0 +1,511 @@
+{
+  "menuKey": "M",
+  "menuLayout": "SideLeft",
+  "menuBgColor": "#0b1222",
+  "menuBorderColor": "#3b82f6",
+  "menuAccentColor": "#fbbf24",
+  "startScreen": {
+    "enabled": true,
+    "titleText": "MakerForge Engine Guide",
+    "subtitleText": "Interactive Guide: Maps · Dialogue Graph · FSM · 2D/2.5D Physics · AI & Director",
+    "footerText": "MakerForge 2D Engine · Press Enter or Click Start",
+    "layout": "Centered",
+    "bgTopColor": "#091124",
+    "bgBottomColor": "#13233d",
+    "accentColor": "#38bdf8",
+    "titleColor": "#f8fafc",
+    "showGridBackdrop": true,
+    "buttons": [
+      {
+        "id": "new_game",
+        "label": "Start Game",
+        "enabled": true
+      },
+      {
+        "id": "continue",
+        "label": "Load Game",
+        "enabled": true
+      },
+      {
+        "id": "setting",
+        "label": "Settings",
+        "enabled": true
+      },
+      {
+        "id": "exit",
+        "label": "Exit to Editor",
+        "enabled": true
+      }
+    ]
+  },
+  "menuSections": [
+    {
+      "id": "character",
+      "label": "Character",
+      "enabled": true,
+      "subtitle": "Party roster & active stats"
+    },
+    {
+      "id": "item",
+      "label": "Item",
+      "enabled": true,
+      "subtitle": "Consumables, gear & key relics"
+    },
+    {
+      "id": "skill",
+      "label": "Skill",
+      "enabled": true,
+      "subtitle": "Active abilities & spellbook"
+    },
+    {
+      "id": "quest",
+      "label": "Quest",
+      "enabled": true,
+      "subtitle": "Story & side mission tracker"
+    },
+    {
+      "id": "status",
+      "label": "Status",
+      "enabled": true,
+      "subtitle": "Detailed attributes & affinities"
+    },
+    {
+      "id": "save",
+      "label": "Save",
+      "enabled": true,
+      "subtitle": "Record adventure progress"
+    },
+    {
+      "id": "load",
+      "label": "Load",
+      "enabled": true,
+      "subtitle": "Resume from a saved slot"
+    },
+    {
+      "id": "setting",
+      "label": "Setting",
+      "enabled": true,
+      "subtitle": "Audio, text speed & HUD"
+    }
+  ],
+  "characters": [
+    {
+      "id": "char_hero",
+      "name": "Aria",
+      "titleClass": "Forest Warden",
+      "level": 5,
+      "maxHp": 120,
+      "hp": 100,
+      "maxMp": 45,
+      "mp": 45,
+      "atk": 26,
+      "def": 14,
+      "mat": 22,
+      "spd": 19,
+      "luk": 12,
+      "spriteId": "spr_player",
+      "weaponName": "Oakwind Blade",
+      "armorName": "Ranger Cloak",
+      "bio": "Sworn guardian of the Forest Clearing, skilled in swift dashes and emerald magic."
+    },
+    {
+      "id": "char_companion",
+      "name": "Kael",
+      "titleClass": "Arcane Scholar",
+      "level": 4,
+      "maxHp": 90,
+      "hp": 90,
+      "maxMp": 70,
+      "mp": 64,
+      "atk": 14,
+      "def": 11,
+      "mat": 34,
+      "spd": 16,
+      "luk": 15,
+      "spriteId": "spr_totem",
+      "weaponName": "Runed Staff",
+      "armorName": "Moonweave Robe",
+      "bio": "Researches ancient totems and modular cutscene relics across the ruins."
+    }
+  ],
+  "startingItems": [
+    {
+      "id": "item_healing_herb",
+      "name": "Healing Herb",
+      "category": "Consumable",
+      "quantity": 3,
+      "healHp": 35,
+      "healMp": 0,
+      "price": 35,
+      "description": "Restores 35 HP using fresh forest essence."
+    },
+    {
+      "id": "item_mana_dew",
+      "name": "Mana Dew",
+      "category": "Consumable",
+      "quantity": 2,
+      "healHp": 0,
+      "healMp": 20,
+      "price": 45,
+      "description": "Restores 20 MP instantly."
+    },
+    {
+      "id": "item_ancient_key",
+      "name": "Ruins Emblem",
+      "category": "KeyItem",
+      "quantity": 1,
+      "healHp": 0,
+      "healMp": 0,
+      "price": 0,
+      "description": "An engraved relic found near the Ancient Chest."
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill_wind_dash",
+      "name": "Gale Step",
+      "skillType": "Sword Art",
+      "element": "Physical",
+      "mpCost": 0,
+      "cooldown": 0.35,
+      "formula": "a.atk * 1.1",
+      "description": "Swift opening slash with wind-infused momentum.",
+      "clipId": "clip_hero_slash",
+      "targetFilter": {
+        "categories": [
+          "Enemy"
+        ],
+        "selectionMode": "Nearest",
+        "maxTargets": 2,
+        "rangePx": 96
+      }
+    },
+    {
+      "id": "skill_emerald_heal",
+      "name": "Verdant Mend",
+      "skillType": "Nature Magic",
+      "element": "Light",
+      "mpCost": 12,
+      "cooldown": 2,
+      "formula": "a.mat * 2 + 30",
+      "description": "Channel forest light to restore HP to the active hero.",
+      "clipId": "clip_hero_idle",
+      "targetFilter": {
+        "categories": [
+          "Player"
+        ],
+        "selectionMode": "Nearest",
+        "maxTargets": 1,
+        "rangePx": 120
+      }
+    },
+    {
+      "id": "skill_ember_bolt",
+      "name": "Ember Bolt",
+      "skillType": "Arcane",
+      "element": "Fire",
+      "mpCost": 10,
+      "cooldown": 1.2,
+      "formula": "a.mat * 3 - b.def",
+      "description": "Launches a focused flame burst or combo finisher.",
+      "clipId": "clip_hero_slash",
+      "targetFilter": {
+        "categories": [
+          "Enemy",
+          "Object"
+        ],
+        "selectionMode": "AllInBounds",
+        "maxTargets": 4,
+        "rangePx": 140
+      }
+    }
+  ],
+  "combos": [
+    {
+      "id": "combo_blade_tempest",
+      "name": "Blade Tempest Combo",
+      "triggerInput": "KeyJ",
+      "autoResetOnTimeout": true,
+      "finisherCooldown": 0.65,
+      "steps": [
+        {
+          "stepIndex": 0,
+          "skillId": "skill_wind_dash",
+          "clipId": "clip_hero_slash",
+          "inputWindowStart": 0.1,
+          "inputWindowEnd": 0.8,
+          "allowedNextSkillIds": [
+            "skill_wind_dash",
+            "skill_ember_bolt"
+          ],
+          "damageMultiplier": 1,
+          "isFinisher": false
+        },
+        {
+          "stepIndex": 1,
+          "skillId": "skill_wind_dash",
+          "clipId": "clip_hero_slash",
+          "inputWindowStart": 0.1,
+          "inputWindowEnd": 0.85,
+          "allowedNextSkillIds": [
+            "skill_ember_bolt"
+          ],
+          "damageMultiplier": 1.35,
+          "isFinisher": false
+        },
+        {
+          "stepIndex": 2,
+          "skillId": "skill_ember_bolt",
+          "clipId": "clip_hero_slash",
+          "inputWindowStart": 0.12,
+          "inputWindowEnd": 0.6,
+          "allowedNextSkillIds": [],
+          "damageMultiplier": 1.9,
+          "isFinisher": true
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "quest_ancient_chest",
+      "title": "The Whispering Clearing",
+      "giver": "Elder Rowan",
+      "status": "Active",
+      "rewardGold": 150,
+      "objectives": [
+        "Inspect the Ancient Chest in Forest Clearing",
+        "Unlock the Dash Ability from the chest relic"
+      ],
+      "description": "Uncover the forgotten chest guarded near the northern stone walls."
+    },
+    {
+      "id": "quest_totem_trial",
+      "title": "Silence the Trap Totem",
+      "giver": "Scout Lyra",
+      "status": "Active",
+      "rewardGold": 220,
+      "objectives": [
+        "Survive the Fireball Totem volley",
+        "Speak with the Ancient Totem"
+      ],
+      "description": "Investigate why the forest guardian totems have awakened."
+    }
+  ],
+  "statusDisplay": {
+    "showEquipment": true,
+    "showElementalRates": true,
+    "showPlaytime": true,
+    "resistances": {
+      "Physical": 100,
+      "Fire": 85,
+      "Ice": 100,
+      "Lightning": 90
+    }
+  },
+  "saveConfig": {
+    "maxSlots": 4,
+    "allowAutoSave": true,
+    "showLocationPreview": true,
+    "showPlaytime": true
+  },
+  "settingsConfig": {
+    "allowBgmSlider": true,
+    "allowSfxSlider": true,
+    "allowTextSpeed": true,
+    "allowHudToggle": true,
+    "allowReturnToTitle": true,
+    "defaultTextSpeed": "Normal"
+  },
+  "hud": {
+    "enabled": true,
+    "presetName": "ActionRPG",
+    "snapToGrid": true,
+    "gridSize": 8,
+    "opacity": 94,
+    "showSkillCooldowns": true,
+    "showSkillMpCost": true,
+    "showHotkeyBadges": true,
+    "skillSlotSize": 48,
+    "skillSlotGap": 8,
+    "widgets": {
+      "avatar": {
+        "id": "avatar",
+        "label": "Hero Avatar",
+        "visible": true,
+        "x": 16,
+        "y": 16,
+        "width": 64,
+        "height": 64,
+        "bgColor": "#0f172a",
+        "fillColor": "#38bdf8",
+        "borderColor": "#38bdf8",
+        "textColor": "#f8fafc",
+        "styleVariant": "RoundedSquare",
+        "showText": true
+      },
+      "hpBar": {
+        "id": "hpBar",
+        "label": "HP Bar",
+        "visible": true,
+        "x": 88,
+        "y": 20,
+        "width": 200,
+        "height": 22,
+        "bgColor": "#0f172a",
+        "fillColor": "#10b981",
+        "borderColor": "#334155",
+        "textColor": "#f8fafc",
+        "styleVariant": "Beveled",
+        "showText": true
+      },
+      "mpBar": {
+        "id": "mpBar",
+        "label": "MP Bar",
+        "visible": true,
+        "x": 88,
+        "y": 48,
+        "width": 168,
+        "height": 18,
+        "bgColor": "#0f172a",
+        "fillColor": "#3b82f6",
+        "borderColor": "#334155",
+        "textColor": "#e2e8f0",
+        "styleVariant": "Beveled",
+        "showText": true
+      },
+      "goldBadge": {
+        "id": "goldBadge",
+        "label": "Gold & Map Info",
+        "visible": true,
+        "x": 560,
+        "y": 16,
+        "width": 140,
+        "height": 36,
+        "bgColor": "#0f172a",
+        "fillColor": "#f59e0b",
+        "borderColor": "#334155",
+        "textColor": "#fbbf24",
+        "styleVariant": "Flat",
+        "showText": true
+      },
+      "skillBar": {
+        "id": "skillBar",
+        "label": "Skill Slots Bar",
+        "visible": true,
+        "x": 16,
+        "y": 472,
+        "width": 220,
+        "height": 56,
+        "bgColor": "#0b1222",
+        "fillColor": "#38bdf8",
+        "borderColor": "#334155",
+        "textColor": "#f8fafc",
+        "styleVariant": "Horizontal",
+        "showText": true
+      },
+      "quickMenuBtn": {
+        "id": "quickMenuBtn",
+        "label": "Menu Button",
+        "visible": true,
+        "x": 708,
+        "y": 16,
+        "width": 76,
+        "height": 36,
+        "bgColor": "#0f172a",
+        "fillColor": "#3b82f6",
+        "borderColor": "#475569",
+        "textColor": "#f8fafc",
+        "styleVariant": "RoundedSquare",
+        "showText": true
+      }
+    },
+    "skillSlots": [
+      {
+        "slotIndex": 0,
+        "skillId": "skill_ember_bolt",
+        "label": "Ember",
+        "hotkeyCode": "Digit1",
+        "hotkeyLabel": "1",
+        "accentColor": "#f97316",
+        "iconSymbol": "🔥"
+      },
+      {
+        "slotIndex": 1,
+        "skillId": "skill_emerald_heal",
+        "label": "Mend",
+        "hotkeyCode": "Digit2",
+        "hotkeyLabel": "2",
+        "accentColor": "#10b981",
+        "iconSymbol": "✦"
+      },
+      {
+        "slotIndex": 2,
+        "skillId": "skill_wind_dash",
+        "label": "Dash",
+        "hotkeyCode": "Digit3",
+        "hotkeyLabel": "3",
+        "accentColor": "#38bdf8",
+        "iconSymbol": "⚡"
+      }
+    ],
+    "hotkeys": [
+      {
+        "actionId": "interact",
+        "label": "Interact / Confirm",
+        "keyCode": "KeyE",
+        "keyLabel": "E",
+        "description": "Talk to NPCs, open chests, advance dialogue"
+      },
+      {
+        "actionId": "dash",
+        "label": "Dash Ability",
+        "keyCode": "ShiftLeft",
+        "keyLabel": "Shift",
+        "description": "Trigger directional dash when unlocked"
+      },
+      {
+        "actionId": "open_menu",
+        "label": "Pause / System Menu",
+        "keyCode": "KeyM",
+        "keyLabel": "M",
+        "description": "Toggle full in-game pause menu"
+      },
+      {
+        "actionId": "open_inventory",
+        "label": "Open Bag (Items)",
+        "keyCode": "KeyI",
+        "keyLabel": "I",
+        "description": "Jump directly to Inventory screen"
+      },
+      {
+        "actionId": "open_skills",
+        "label": "Open Skill Book",
+        "keyCode": "KeyK",
+        "keyLabel": "K",
+        "description": "Jump directly to Skills screen"
+      },
+      {
+        "actionId": "open_quests",
+        "label": "Open Quest Log",
+        "keyCode": "KeyJ",
+        "keyLabel": "J",
+        "description": "Jump directly to Quests screen"
+      },
+      {
+        "actionId": "quick_save",
+        "label": "Quick Save (Slot 1)",
+        "keyCode": "F5",
+        "keyLabel": "F5",
+        "description": "Save current world state to Slot 1"
+      },
+      {
+        "actionId": "quick_load",
+        "label": "Quick Load (Slot 1)",
+        "keyCode": "F9",
+        "keyLabel": "F9",
+        "description": "Restore saved state from Slot 1"
+      }
+    ]
+  }
+}

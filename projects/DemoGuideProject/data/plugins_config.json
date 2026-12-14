@@ -1,0 +1,513 @@
+{
+  "version": 2,
+  "plugins": [
+    {
+      "id": "plugin_dash_ability",
+      "name": "Dash Ability System",
+      "version": "1.1.0",
+      "author": "MakerForge Core",
+      "category": "System",
+      "fileName": "DashAbilityPlugin.cs",
+      "description": "Adds Shift/Space burst dash movement with configurable speed, cooldown, and the UnlockDash Event Command.",
+      "enabled": true,
+      "loadOrder": 0,
+      "trusted": true,
+      "trustedSha256": "builtin-core-dash-ability-v1",
+      "approvedAt": "2026-01-01T00:00:00.000Z",
+      "permissions": [
+        "WorldRead",
+        "WorldWrite",
+        "SaveData",
+        "CustomUi",
+        "RegisterCommands"
+      ],
+      "isolationMode": "RestrictedContext",
+      "registeredCommands": [
+        "UnlockDash"
+      ],
+      "registeredTables": [],
+      "parameterSchemas": [
+        {
+          "key": "defaultDashSpeed",
+          "label": "Default Dash Speed (px/s)",
+          "type": "Float",
+          "defaultValue": "460",
+          "min": 150,
+          "max": 950,
+          "description": "Horizontal/vertical burst speed when dashing."
+        },
+        {
+          "key": "defaultCooldown",
+          "label": "Dash Cooldown (sec)",
+          "type": "Float",
+          "defaultValue": "0.8",
+          "min": 0.1,
+          "max": 5,
+          "description": "Recovery time between dashes."
+        },
+        {
+          "key": "unlockedAtStart",
+          "label": "Unlocked at Game Start",
+          "type": "Bool",
+          "defaultValue": "false",
+          "description": "If true, dash is immediately usable without calling UnlockDash."
+        }
+      ],
+      "parameters": {
+        "defaultDashSpeed": "460",
+        "defaultCooldown": "0.8",
+        "unlockedAtStart": "false"
+      }
+    },
+    {
+      "id": "plugin_jrpg_turn_based",
+      "name": "JRPG Turn-Based Combat",
+      "version": "1.0.0",
+      "author": "MakerForge Core",
+      "category": "Combat",
+      "fileName": "JRPG_TurnBased_Combat.cs",
+      "description": "Classic Turn-Based RPG battle system: enemy encounter trigger, AGI turn order queue, Attack/Skill/Guard/Escape ImGui battle overlay, Atk*2-Def formula, DB tables, and StartBattle/RecoverAll commands.",
+      "enabled": false,
+      "loadOrder": 1,
+      "trusted": false,
+      "trustedSha256": "",
+      "permissions": [
+        "WorldRead",
+        "WorldWrite",
+        "Audio",
+        "ScreenFx",
+        "SaveData",
+        "CustomUi",
+        "RegisterCommands",
+        "DatabaseExtend"
+      ],
+      "isolationMode": "RestrictedContext",
+      "registeredCommands": [
+        "StartBattle",
+        "RecoverAll"
+      ],
+      "registeredTables": [
+        "BattleEnemies",
+        "BattleSkills"
+      ],
+      "parameterSchemas": [
+        {
+          "key": "escapeChance",
+          "label": "Escape Success (%)",
+          "type": "Int",
+          "defaultValue": "65",
+          "min": 10,
+          "max": 100,
+          "description": "Percentage chance to flee a turn-based encounter."
+        },
+        {
+          "key": "guardMultiplier",
+          "label": "Guard Damage Factor",
+          "type": "Float",
+          "defaultValue": "0.4",
+          "min": 0.1,
+          "max": 0.9,
+          "description": "Multiplier applied to incoming enemy damage while guarding."
+        },
+        {
+          "key": "autoHealOnVictory",
+          "label": "Restore MP on Victory",
+          "type": "Int",
+          "defaultValue": "8",
+          "min": 0,
+          "max": 50,
+          "description": "MP recovered after winning a battle."
+        }
+      ],
+      "parameters": {
+        "escapeChance": "65",
+        "guardMultiplier": "0.4",
+        "autoHealOnVictory": "8"
+      }
+    },
+    {
+      "id": "plugin_beatemup_arpg",
+      "name": "Beat'em Up / ARPG Combat",
+      "version": "1.0.0",
+      "author": "MakerForge Core",
+      "category": "Combat",
+      "fileName": "BeatEmUp_ARPG_Combat.cs",
+      "description": "Real-time Action-RPG melee system with 3-hit combos, directional hitboxes, knockback impulses, 0.05s hitstop, 0.5s i-frames, 2.5D Z-jump (K), and PerformAttack/Dash commands.",
+      "enabled": false,
+      "loadOrder": 2,
+      "trusted": false,
+      "trustedSha256": "",
+      "permissions": [
+        "WorldRead",
+        "WorldWrite",
+        "EntitySpawnDestroy",
+        "Audio",
+        "ScreenFx",
+        "SaveData",
+        "CustomUi",
+        "RegisterCommands"
+      ],
+      "isolationMode": "RestrictedContext",
+      "registeredCommands": [
+        "PerformAttack",
+        "Dash"
+      ],
+      "registeredTables": [],
+      "parameterSchemas": [
+        {
+          "key": "baseDamage",
+          "label": "Base Melee Damage",
+          "type": "Int",
+          "defaultValue": "22",
+          "min": 5,
+          "max": 150,
+          "description": "Damage dealt on Combo Hit 1."
+        },
+        {
+          "key": "knockbackForce",
+          "label": "Knockback Force",
+          "type": "Float",
+          "defaultValue": "260",
+          "min": 40,
+          "max": 800,
+          "description": "Impulse velocity applied to struck enemies."
+        },
+        {
+          "key": "hitstopDuration",
+          "label": "Hitstop Duration (s)",
+          "type": "Float",
+          "defaultValue": "0.05",
+          "min": 0,
+          "max": 0.25,
+          "description": "Brief impact freeze duration on melee hit."
+        },
+        {
+          "key": "invulnDuration",
+          "label": "Player i-Frames (s)",
+          "type": "Float",
+          "defaultValue": "0.5",
+          "min": 0.1,
+          "max": 2,
+          "description": "Invulnerability time after player takes damage."
+        },
+        {
+          "key": "enableJump25D",
+          "label": "Enable 2.5D Z-Axis Jump (K)",
+          "type": "Bool",
+          "defaultValue": "true",
+          "description": "Allows pressing K to jump with a ground shadow."
+        }
+      ],
+      "parameters": {
+        "baseDamage": "22",
+        "knockbackForce": "260",
+        "hitstopDuration": "0.05",
+        "invulnDuration": "0.5",
+        "enableJump25D": "true"
+      }
+    },
+    {
+      "id": "plugin_roguelike_survivor",
+      "name": "Roguelike Survivor Auto-Combat",
+      "version": "1.0.0",
+      "author": "MakerForge Core",
+      "category": "Combat",
+      "fileName": "Roguelike_Survivor_Combat.cs",
+      "description": "Vampire-Survivors style auto-battle: auto-aim projectiles, wave spawner around camera perimeter, magnet EXP gems, and a 3-Card Random Upgrade Draft on level-up.",
+      "enabled": false,
+      "loadOrder": 3,
+      "trusted": false,
+      "trustedSha256": "",
+      "permissions": [
+        "WorldRead",
+        "WorldWrite",
+        "EntitySpawnDestroy",
+        "Audio",
+        "ScreenFx",
+        "SaveData",
+        "CustomUi",
+        "RegisterCommands",
+        "DatabaseExtend"
+      ],
+      "isolationMode": "RestrictedContext",
+      "registeredCommands": [
+        "AddWeapon",
+        "TriggerLevelUpDraft"
+      ],
+      "registeredTables": [
+        "UpgradeCards"
+      ],
+      "parameterSchemas": [
+        {
+          "key": "waveInterval",
+          "label": "Wave Spawn Interval (s)",
+          "type": "Float",
+          "defaultValue": "2.8",
+          "min": 0.5,
+          "max": 15,
+          "description": "Seconds between enemy wave spawns around camera edges."
+        },
+        {
+          "key": "enemiesPerWave",
+          "label": "Enemies Per Wave",
+          "type": "Int",
+          "defaultValue": "2",
+          "min": 1,
+          "max": 12,
+          "description": "Base number of swarm monsters spawned each wave."
+        },
+        {
+          "key": "magnetRadius",
+          "label": "EXP Magnet Radius (px)",
+          "type": "Float",
+          "defaultValue": "96",
+          "min": 32,
+          "max": 320,
+          "description": "Distance within which EXP gems fly toward the player."
+        },
+        {
+          "key": "baseFireCooldown",
+          "label": "Auto-Fire Cooldown (s)",
+          "type": "Float",
+          "defaultValue": "0.75",
+          "min": 0.15,
+          "max": 3,
+          "description": "Base interval for auto-aimed Magic Orb shots."
+        }
+      ],
+      "parameters": {
+        "waveInterval": "2.8",
+        "enemiesPerWave": "2",
+        "magnetRadius": "96",
+        "baseFireCooldown": "0.75"
+      }
+    },
+    {
+      "id": "plugin_kit_arpg_zelda",
+      "name": "Gameplay Kit: Action RPG (Zelda)",
+      "version": "1.0.0",
+      "author": "MakerForge Core",
+      "category": "GameplayKit",
+      "fileName": "Kit_ActionRPG_Zelda.cs",
+      "description": "Top-down 8-way Action RPG kit: Y-Sort depth ordering, dodge dash i-frames, sword combo & interactables.",
+      "enabled": true,
+      "loadOrder": 4,
+      "trusted": true,
+      "trustedSha256": "builtin-kit-arpg-zelda-v1",
+      "approvedAt": "2026-01-01T00:00:00.000Z",
+      "permissions": [
+        "WorldRead",
+        "WorldWrite",
+        "Audio",
+        "ScreenFx",
+        "RegisterCommands"
+      ],
+      "isolationMode": "RestrictedContext",
+      "registeredCommands": [
+        "ShieldBlock",
+        "SpinSlash"
+      ],
+      "registeredTables": [],
+      "parameterSchemas": [
+        {
+          "key": "dodgeDuration",
+          "label": "Dodge i-Frame Duration (s)",
+          "type": "Float",
+          "defaultValue": "0.28",
+          "min": 0.1,
+          "max": 1
+        }
+      ],
+      "parameters": {
+        "dodgeDuration": "0.28"
+      }
+    },
+    {
+      "id": "plugin_kit_platformer_castlevania",
+      "name": "Gameplay Kit: Platformer (Castlevania)",
+      "version": "1.0.0",
+      "author": "MakerForge Core",
+      "category": "GameplayKit",
+      "fileName": "Kit_Platformer_Castlevania.cs",
+      "description": "Side-scrolling Platformer kit: gravity, coyote time, jump buffer, double jump, knockback arc and whip/melee combat.",
+      "enabled": false,
+      "loadOrder": 5,
+      "trusted": true,
+      "trustedSha256": "builtin-kit-platformer-castlevania-v1",
+      "approvedAt": "2026-01-01T00:00:00.000Z",
+      "permissions": [
+        "WorldRead",
+        "WorldWrite",
+        "Audio",
+        "ScreenFx",
+        "RegisterCommands"
+      ],
+      "isolationMode": "RestrictedContext",
+      "registeredCommands": [
+        "GrantDoubleJump",
+        "SetCheckpoint"
+      ],
+      "registeredTables": [],
+      "parameterSchemas": [
+        {
+          "key": "jumpSpeed",
+          "label": "Jump Velocity (px/s)",
+          "type": "Float",
+          "defaultValue": "470",
+          "min": 200,
+          "max": 900
+        },
+        {
+          "key": "maxAirJumps",
+          "label": "Air Jumps (Double Jump)",
+          "type": "Int",
+          "defaultValue": "1",
+          "min": 0,
+          "max": 4
+        }
+      ],
+      "parameters": {
+        "jumpSpeed": "470",
+        "maxAirJumps": "1"
+      }
+    },
+    {
+      "id": "plugin_kit_rungun_contra",
+      "name": "Gameplay Kit: Run & Gun (Contra / Metal Slug)",
+      "version": "1.0.0",
+      "author": "MakerForge Core",
+      "category": "GameplayKit",
+      "fileName": "Kit_RunAndGun_Contra.cs",
+      "description": "Horizontal Run & Gun kit: 8-way directional aiming, rapid-fire projectiles, air shooting and side-scroller gravity.",
+      "enabled": false,
+      "loadOrder": 6,
+      "trusted": true,
+      "trustedSha256": "builtin-kit-rungun-contra-v1",
+      "approvedAt": "2026-01-01T00:00:00.000Z",
+      "permissions": [
+        "WorldRead",
+        "WorldWrite",
+        "EntitySpawnDestroy",
+        "Audio",
+        "ScreenFx"
+      ],
+      "isolationMode": "RestrictedContext",
+      "registeredCommands": [
+        "SetWeaponSpread"
+      ],
+      "registeredTables": [],
+      "parameterSchemas": [
+        {
+          "key": "fireCooldown",
+          "label": "Fire Interval (s)",
+          "type": "Float",
+          "defaultValue": "0.16",
+          "min": 0.05,
+          "max": 1
+        },
+        {
+          "key": "bulletSpeed",
+          "label": "Bullet Speed (px/s)",
+          "type": "Float",
+          "defaultValue": "520",
+          "min": 200,
+          "max": 1200
+        }
+      ],
+      "parameters": {
+        "fireCooldown": "0.16",
+        "bulletSpeed": "520"
+      }
+    },
+    {
+      "id": "plugin_kit_beatemup_openbor",
+      "name": "Gameplay Kit: 2.5D Beat'em Up (OpenBOR)",
+      "version": "1.0.0",
+      "author": "MakerForge Core",
+      "category": "GameplayKit",
+      "fileName": "Kit_BeatEmUp_OpenBOR.cs",
+      "description": "2.5D Belt-Scroller kit (Final Fight / Streets of Rage / OpenBOR): XY belt movement + Z-axis jump, ground shadows, Z-lane hit depth filter and launch combos.",
+      "enabled": false,
+      "loadOrder": 7,
+      "trusted": true,
+      "trustedSha256": "builtin-kit-beatemup-openbor-v1",
+      "approvedAt": "2026-01-01T00:00:00.000Z",
+      "permissions": [
+        "WorldRead",
+        "WorldWrite",
+        "Audio",
+        "ScreenFx",
+        "RegisterCommands"
+      ],
+      "isolationMode": "RestrictedContext",
+      "registeredCommands": [
+        "LockCameraZone",
+        "SpawnEnemyWave"
+      ],
+      "registeredTables": [],
+      "parameterSchemas": [
+        {
+          "key": "zLaneThickness",
+          "label": "Z-Lane Hit Tolerance (px)",
+          "type": "Float",
+          "defaultValue": "26",
+          "min": 8,
+          "max": 96
+        }
+      ],
+      "parameters": {
+        "zLaneThickness": "26"
+      }
+    },
+    {
+      "id": "plugin_kit_fighter_mugen",
+      "name": "Gameplay Kit: 2D Fighter (M.U.G.E.N / KOF)",
+      "version": "1.0.0",
+      "author": "MakerForge Core",
+      "category": "GameplayKit",
+      "fileName": "Kit_Fighter_MUGEN.cs",
+      "description": "2D Arena Fighter kit (M.U.G.E.N / Ikemen GO / KOF): auto-facing, fighter pushboxes, hitstop freeze, hold-back guard & blockstun, and 236+J motion input specials.",
+      "enabled": false,
+      "loadOrder": 8,
+      "trusted": true,
+      "trustedSha256": "builtin-kit-fighter-mugen-v1",
+      "approvedAt": "2026-01-01T00:00:00.000Z",
+      "permissions": [
+        "WorldRead",
+        "WorldWrite",
+        "EntitySpawnDestroy",
+        "Audio",
+        "ScreenFx",
+        "CustomUi"
+      ],
+      "isolationMode": "RestrictedContext",
+      "registeredCommands": [
+        "TriggerSuperFreeze",
+        "ResetRound"
+      ],
+      "registeredTables": [],
+      "parameterSchemas": [
+        {
+          "key": "guardChipMultiplier",
+          "label": "Guard Chip Factor",
+          "type": "Float",
+          "defaultValue": "0.2",
+          "min": 0,
+          "max": 0.8
+        },
+        {
+          "key": "motionWindow",
+          "label": "Motion Buffer Window (s)",
+          "type": "Float",
+          "defaultValue": "0.45",
+          "min": 0.2,
+          "max": 1
+        }
+      ],
+      "parameters": {
+        "guardChipMultiplier": "0.2",
+        "motionWindow": "0.45"
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "behaviorId": "beh_guide_events",
+  "name": "Guide: Events, Choices & Dialogue Graph",
+  "pages": [
+    {
+      "pageIndex": 0,
+      "name": "Interactive Event Tree",
+      "conditions": [],
+      "triggers": [
+        {
+          "triggerType": "OnInteract",
+          "executionMode": "Coroutine",
+          "commands": [
+            {
+              "id": "g_ev_1",
+              "type": "ShowText",
+              "speaker": "Hướng dẫn Event & Dialogue Graph",
+              "text": "Mọi Entity đều có thể chuyển đổi qua lại giữa Danh sách Lệnh (Command List) và Sơ đồ Nhánh (Dialogue Tree) ở Inspector bên phải.",
+              "position": "Bottom",
+              "typewriterSpeed": 48
+            },
+            {
+              "id": "g_ev_2",
+              "type": "ShowChoices",
+              "prompt": "Bạn muốn xem hướng dẫn phần nào?",
+              "cancelType": -1,
+              "branches": [
+                {
+                  "label": "Switches & Variables",
+                  "commands": [
+                    {
+                      "id": "g_ev_b1",
+                      "type": "ShowText",
+                      "speaker": "Hệ thống Biến & Công tắc",
+                      "text": "Global Switches / Vars dùng cho tiến trình toàn game. Self Switches (A-D) dùng riêng cho từng Entity (như Rương bên dưới).",
+                      "position": "Bottom",
+                      "typewriterSpeed": 48
+                    }
+                  ]
+                },
+                {
+                  "label": "CallJson Cutscene Tái sử dụng",
+                  "commands": [
+                    {
+                      "id": "g_ev_b2",
+                      "type": "CallJson",
+                      "filePath": "data/cutscenes/guide_reward.json",
+                      "parameters": {
+                        "rewardGold": "50"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "graphData": {
+            "startNodeId": "dn_start",
+            "nodes": [
+              {
+                "id": "dn_start",
+                "type": "Dialogue",
+                "title": "Giới thiệu Event & Graph",
+                "x": 80,
+                "y": 110,
+                "speaker": "Hướng dẫn Event & Dialogue Graph",
+                "text": "Chuyển qua lại giữa Command List và Dialogue Tree trực quan.",
+                "position": "Bottom",
+                "typewriterSpeed": 48
+              },
+              {
+                "id": "dn_choice",
+                "type": "Choice",
+                "title": "Chọn chủ đề",
+                "x": 340,
+                "y": 110,
+                "text": "Bạn muốn xem hướng dẫn phần nào?",
+                "choices": [
+                  {
+                    "id": "c0",
+                    "label": "Switches & Variables"
+                  },
+                  {
+                    "id": "c1",
+                    "label": "CallJson Cutscene Tái sử dụng"
+                  }
+                ]
+              },
+              {
+                "id": "dn_vars",
+                "type": "Dialogue",
+                "title": "Switches & Variables",
+                "x": 610,
+                "y": 40,
+                "speaker": "Hệ thống Biến",
+                "text": "Global Switches / Self Switches A-D điều khiển Behavior Page.",
+                "position": "Bottom",
+                "typewriterSpeed": 48
+              },
+              {
+                "id": "dn_cutscene",
+                "type": "Action",
+                "title": "CallJson Cutscene",
+                "x": 610,
+                "y": 200,
+                "actionCommand": {
+                  "id": "dn_call_cmd",
+                  "type": "CallJson",
+                  "filePath": "data/cutscenes/guide_reward.json",
+                  "parameters": {
+                    "rewardGold": "50"
+                  }
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "de_1",
+                "fromNodeId": "dn_start",
+                "fromPortId": "out",
+                "toNodeId": "dn_choice",
+                "toPortId": "in"
+              },
+              {
+                "id": "de_2",
+                "fromNodeId": "dn_choice",
+                "fromPortId": "choice_0",
+                "toNodeId": "dn_vars",
+                "toPortId": "in"
+              },
+              {
+                "id": "de_3",
+                "fromNodeId": "dn_choice",
+                "fromPortId": "choice_1",
+                "toNodeId": "dn_cutscene",
+                "toPortId": "in"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

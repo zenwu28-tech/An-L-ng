@@ -1,0 +1,171 @@
+{
+  "version": 2,
+  "tables": [
+    {
+      "tableId": "Items",
+      "displayName": "Items & Consumables",
+      "schema": [
+        {
+          "fieldKey": "name",
+          "label": "Item Name",
+          "type": "String",
+          "defaultValue": "New Item"
+        },
+        {
+          "fieldKey": "icon",
+          "label": "Icon",
+          "type": "IconRef",
+          "defaultValue": "{\"sheet\":\"assets/icons/iconset.png\",\"index\":0}"
+        },
+        {
+          "fieldKey": "description",
+          "label": "Description",
+          "type": "MultilineText",
+          "defaultValue": "Item description."
+        },
+        {
+          "fieldKey": "price",
+          "label": "Price",
+          "type": "Int",
+          "defaultValue": "50"
+        },
+        {
+          "fieldKey": "consumable",
+          "label": "Consumable",
+          "type": "Bool",
+          "defaultValue": "true"
+        },
+        {
+          "fieldKey": "tint",
+          "label": "Rarity Color",
+          "type": "Color",
+          "defaultValue": "#38bdf8ff"
+        },
+        {
+          "fieldKey": "useSfx",
+          "label": "Use Sound",
+          "type": "AudioRef",
+          "defaultValue": "assets/audio/sfx/potion.wav"
+        },
+        {
+          "fieldKey": "healFormula",
+          "label": "Effect Formula",
+          "type": "Formula",
+          "defaultValue": "a.mat * 2 + 40"
+        }
+      ],
+      "rows": [
+        {
+          "id": "item_healing_herb",
+          "values": {
+            "name": "Healing Herb",
+            "icon": "{\"sheet\":\"assets/icons/iconset.png\",\"index\":4}",
+            "description": "Restores vitality using forest essences.\nUsable in both field and combat.",
+            "price": "35",
+            "consumable": "true",
+            "tint": "#22c55eff",
+            "useSfx": "assets/audio/sfx/heal.wav",
+            "healFormula": "a.mat * 1.5 + 30"
+          }
+        },
+        {
+          "id": "item_iron_blade",
+          "values": {
+            "name": "Iron Blade",
+            "icon": "{\"sheet\":\"assets/icons/iconset.png\",\"index\":12}",
+            "description": "Balanced steel blade forged for scouts.",
+            "price": "180",
+            "consumable": "false",
+            "tint": "#60a5faff",
+            "useSfx": "assets/audio/sfx/slash.wav",
+            "healFormula": "a.atk * 4 - b.def * 2"
+          }
+        }
+      ]
+    },
+    {
+      "tableId": "Enemies",
+      "displayName": "Enemies & Bosses",
+      "schema": [
+        {
+          "fieldKey": "name",
+          "label": "Enemy Name",
+          "type": "String",
+          "defaultValue": "Monster"
+        },
+        {
+          "fieldKey": "sprite",
+          "label": "Sprite / Anim",
+          "type": "SpriteRef",
+          "defaultValue": "clip_slime_idle"
+        },
+        {
+          "fieldKey": "baseHp",
+          "label": "Base HP",
+          "type": "Int",
+          "defaultValue": "100"
+        },
+        {
+          "fieldKey": "moveSpeed",
+          "label": "Speed (px/s)",
+          "type": "Float",
+          "defaultValue": "85.0"
+        },
+        {
+          "fieldKey": "hpCurve",
+          "label": "HP Growth (Lv 1-99)",
+          "type": "StatCurve",
+          "defaultValue": "{\"baseVal\":80,\"growth\":18,\"exponent\":1.25}"
+        },
+        {
+          "fieldKey": "dropItemId",
+          "label": "Drop Item",
+          "type": "TableRef",
+          "referenceTable": "Items",
+          "defaultValue": "item_healing_herb"
+        },
+        {
+          "fieldKey": "skillIds",
+          "label": "Skills",
+          "type": "Array",
+          "arrayElementType": "String",
+          "defaultValue": "[\"slash\",\"dash_strike\"]"
+        },
+        {
+          "fieldKey": "damageFormula",
+          "label": "Attack Formula",
+          "type": "Formula",
+          "defaultValue": "a.atk * 4 - b.def * 2"
+        }
+      ],
+      "rows": [
+        {
+          "id": "enemy_slime",
+          "values": {
+            "name": "Emerald Slime",
+            "sprite": "clip_slime_idle",
+            "baseHp": "60",
+            "moveSpeed": "75.0",
+            "hpCurve": "{\"baseVal\":60,\"growth\":14,\"exponent\":1.18}",
+            "dropItemId": "item_healing_herb",
+            "skillIds": "[\"Acid Splash\",\"Bounce\"]",
+            "damageFormula": "a.atk * 3 - b.def * 1.5"
+          }
+        },
+        {
+          "id": "enemy_totem",
+          "values": {
+            "name": "Obsidian Totem",
+            "sprite": "clip_totem_fire",
+            "baseHp": "240",
+            "moveSpeed": "0.0",
+            "hpCurve": "{\"baseVal\":240,\"growth\":35,\"exponent\":1.35}",
+            "dropItemId": "item_iron_blade",
+            "skillIds": "[\"Fireball Volley\",\"Flame Ring\"]",
+            "damageFormula": "a.atk * 4 - b.def * 2"
+          }
+        }
+      ]
+    }
+  ]
+}

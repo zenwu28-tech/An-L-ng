@@ -1,0 +1,16 @@
+{
+  "id": "tileset_forest",
+  "name": "Forest & Ruins Tileset",
+  "imagePath": "assets/tilesets/forest_tileset.png",
+  "tileWidth": 32,
+  "tileHeight": 32,
+  "columns": 8,
+  "rows": 4,
+  "tiles": [
+    { "tileId": 0, "name": "Meadow Grass", "passable": true, "terrainTag": "Nature", "autoTileGroup": 1, "collisionBitmask": 0 },
+    { "tileId": 1, "name": "Dirt Road", "passable": true, "terrainTag": "Road", "autoTileGroup": 2, "collisionBitmask": 0 },
+    { "tileId": 2, "name": "Deep Water", "passable": false, "terrainTag": "Water", "autoTileGroup": 3, "collisionBitmask": 15 },
+    { "tileId": 3, "name": "Stone Wall", "passable": false, "terrainTag": "Wall", "autoTileGroup": 4, "collisionBitmask": 15 },
+    { "tileId": 4, "name": "Wood Planks", "passable": true, "terrainTag": "Interior", "autoTileGroup": 5, "collisionBitmask": 0 }
+  ]
+}

@@ -1,0 +1,284 @@
+[
+  {
+    "clipId": "clip_hero_idle",
+    "name": "Hero Idle",
+    "spriteId": "spr_player",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "columns": 4,
+    "rows": 2,
+    "startFrame": 0,
+    "endFrame": 3,
+    "fps": 6,
+    "loop": true,
+    "frameEvents": [
+      {
+        "frameIndex": 0,
+        "hurtbox": {
+          "x": 4,
+          "y": 2,
+          "width": 24,
+          "height": 28
+        }
+      },
+      {
+        "frameIndex": 1,
+        "hurtbox": {
+          "x": 4,
+          "y": 2,
+          "width": 24,
+          "height": 28
+        }
+      },
+      {
+        "frameIndex": 2,
+        "hurtbox": {
+          "x": 4,
+          "y": 2,
+          "width": 24,
+          "height": 28
+        }
+      },
+      {
+        "frameIndex": 3,
+        "hurtbox": {
+          "x": 4,
+          "y": 2,
+          "width": 24,
+          "height": 28
+        }
+      }
+    ]
+  },
+  {
+    "clipId": "clip_hero_slash",
+    "name": "Hero 3-Frame Slash",
+    "spriteId": "spr_player",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "columns": 4,
+    "rows": 2,
+    "startFrame": 0,
+    "endFrame": 3,
+    "fps": 12,
+    "loop": false,
+    "mvPosition": "Center",
+    "hue": 0,
+    "tintColor": "#ffffff",
+    "tintIntensity": 0,
+    "hideTarget": false,
+    "vfxCues": [
+      {
+        "cueId": "vfx_slash_spark",
+        "name": "Blade Arc Flash & Spark",
+        "startTime": 0.08,
+        "duration": 0.14,
+        "flashScope": "Target",
+        "flashColor": "#fde68a",
+        "flashIntensity": 0.72,
+        "shakePower": 3,
+        "shakeSpeed": 24,
+        "shakeDuration": 0.12,
+        "particlePresetId": "fx_arcane_nova",
+        "particleOffsetX": 18,
+        "particleOffsetY": 0,
+        "sfxPath": "assets/audio/sfx/slash.wav",
+        "sfxVolume": 0.85,
+        "sfxPitch": 1.05,
+        "hideTarget": false
+      }
+    ],
+    "layers": [
+      {
+        "id": "layer_body",
+        "name": "Base Body",
+        "slot": "Body",
+        "clipId": "clip_hero_slash",
+        "enabled": true,
+        "opacity": 1,
+        "blendMode": "Normal",
+        "playbackSpeed": 1,
+        "syncWithMain": true
+      },
+      {
+        "id": "layer_weapon_trail",
+        "name": "Weapon Arc",
+        "slot": "Weapon",
+        "clipId": "clip_hero_slash",
+        "enabled": true,
+        "opacity": 0.85,
+        "blendMode": "Additive",
+        "playbackSpeed": 1.15,
+        "syncWithMain": true,
+        "tintColor": "#fbbf24",
+        "offsetX": 3,
+        "offsetY": 0
+      },
+      {
+        "id": "layer_aura_overlay",
+        "name": "Blade Aura",
+        "slot": "Overlay",
+        "clipId": "clip_hero_idle",
+        "enabled": true,
+        "opacity": 0.38,
+        "blendMode": "Screen",
+        "playbackSpeed": 1.5,
+        "syncWithMain": false,
+        "tintColor": "#38bdf8"
+      }
+    ],
+    "hitboxCues": [
+      {
+        "cueId": "cue_slash_arc",
+        "name": "Primary Blade Sweep",
+        "shape": "AABB",
+        "startTime": 0.08,
+        "duration": 0.14,
+        "x": 18,
+        "y": 2,
+        "width": 28,
+        "height": 28,
+        "radius": 22,
+        "damage": 24,
+        "knockback": 180,
+        "targetFilter": {
+          "categories": [
+            "Enemy",
+            "Object"
+          ],
+          "selectionMode": "AllInBounds",
+          "maxTargets": 4
+        },
+        "sfxPath": "assets/audio/sfx/slash.wav"
+      },
+      {
+        "cueId": "cue_slash_burst",
+        "name": "Shockwave Tip",
+        "shape": "Circle",
+        "startTime": 0.18,
+        "duration": 0.12,
+        "x": 24,
+        "y": 16,
+        "width": 24,
+        "height": 24,
+        "radius": 26,
+        "damage": 16,
+        "knockback": 240,
+        "targetFilter": {
+          "categories": [
+            "Enemy"
+          ],
+          "selectionMode": "Nearest",
+          "maxTargets": 2
+        },
+        "particlePresetId": "fx_arcane_nova"
+      }
+    ],
+    "frameEvents": [
+      {
+        "frameIndex": 0,
+        "hurtbox": {
+          "x": 5,
+          "y": 3,
+          "width": 22,
+          "height": 26
+        }
+      },
+      {
+        "frameIndex": 1,
+        "hurtbox": {
+          "x": 5,
+          "y": 3,
+          "width": 22,
+          "height": 26
+        },
+        "sfxPath": "assets/audio/sfx/dash.wav",
+        "sfxVolume": 0.45
+      },
+      {
+        "frameIndex": 2,
+        "hitbox": {
+          "x": 20,
+          "y": 4,
+          "width": 26,
+          "height": 24
+        },
+        "hurtbox": {
+          "x": 4,
+          "y": 3,
+          "width": 22,
+          "height": 26
+        },
+        "sfxPath": "assets/audio/sfx/slash.wav",
+        "sfxVolume": 0.9,
+        "particlePresetId": "fx_arcane_nova",
+        "particleOffsetX": 22,
+        "particleOffsetY": 0,
+        "damageMultiplier": 1.25
+      },
+      {
+        "frameIndex": 3,
+        "hurtbox": {
+          "x": 5,
+          "y": 3,
+          "width": 22,
+          "height": 26
+        }
+      }
+    ]
+  },
+  {
+    "clipId": "clip_slime_idle",
+    "name": "Slime Bounce",
+    "spriteId": "spr_slime",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "columns": 4,
+    "rows": 1,
+    "startFrame": 0,
+    "endFrame": 3,
+    "fps": 8,
+    "loop": true,
+    "frameEvents": [
+      {
+        "frameIndex": 0,
+        "hurtbox": {
+          "x": 4,
+          "y": 8,
+          "width": 24,
+          "height": 20
+        }
+      },
+      {
+        "frameIndex": 2,
+        "hurtbox": {
+          "x": 5,
+          "y": 4,
+          "width": 22,
+          "height": 22
+        }
+      }
+    ]
+  },
+  {
+    "clipId": "clip_totem_fire",
+    "name": "Totem Pulse",
+    "spriteId": "spr_totem",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "columns": 3,
+    "rows": 1,
+    "startFrame": 0,
+    "endFrame": 2,
+    "fps": 4,
+    "loop": true,
+    "frameEvents": [
+      {
+        "frameIndex": 2,
+        "particlePresetId": "fx_campfire",
+        "particleOffsetX": 0,
+        "particleOffsetY": -10
+      }
+    ]
+  }
+]

@@ -1,0 +1,250 @@
+{
+  "behaviorId": "beh_guide_fsm",
+  "name": "Guide: Visual FSM & Physics Kits",
+  "stateMachine": {
+    "enabled": true,
+    "entryStateId": "st_idle",
+    "states": [
+      {
+        "id": "st_idle",
+        "name": "Idle (0)",
+        "kind": "Idle",
+        "x": 60,
+        "y": 160,
+        "clipId": "clip_player_idle",
+        "moveSpeedScale": 1,
+        "loops": true,
+        "transitions": [
+          {
+            "id": "tr_1",
+            "toStateId": "st_hitstun",
+            "conditionType": "HitstunActive",
+            "priority": 10
+          },
+          {
+            "id": "tr_2",
+            "toStateId": "st_special_qcf",
+            "conditionType": "MotionCommand",
+            "param": "236+J",
+            "priority": 9
+          },
+          {
+            "id": "tr_3",
+            "toStateId": "st_attack",
+            "conditionType": "InputPressed",
+            "param": "J",
+            "priority": 7
+          },
+          {
+            "id": "tr_4",
+            "toStateId": "st_guard",
+            "conditionType": "Guarding",
+            "priority": 6
+          },
+          {
+            "id": "tr_5",
+            "toStateId": "st_jump",
+            "conditionType": "InAir",
+            "priority": 5
+          },
+          {
+            "id": "tr_6",
+            "toStateId": "st_walk",
+            "conditionType": "Moving",
+            "priority": 2
+          }
+        ]
+      },
+      {
+        "id": "st_walk",
+        "name": "Walk (20)",
+        "kind": "Move",
+        "x": 300,
+        "y": 70,
+        "clipId": "clip_player_idle",
+        "moveSpeedScale": 1,
+        "loops": true,
+        "transitions": [
+          {
+            "id": "tr_w1",
+            "toStateId": "st_hitstun",
+            "conditionType": "HitstunActive",
+            "priority": 10
+          },
+          {
+            "id": "tr_w2",
+            "toStateId": "st_special_qcf",
+            "conditionType": "MotionCommand",
+            "param": "236+J",
+            "priority": 9
+          },
+          {
+            "id": "tr_w3",
+            "toStateId": "st_attack",
+            "conditionType": "InputPressed",
+            "param": "J",
+            "priority": 7
+          },
+          {
+            "id": "tr_w4",
+            "toStateId": "st_guard",
+            "conditionType": "Guarding",
+            "priority": 6
+          },
+          {
+            "id": "tr_w5",
+            "toStateId": "st_jump",
+            "conditionType": "InAir",
+            "priority": 5
+          }
+        ]
+      },
+      {
+        "id": "st_jump",
+        "name": "Air / Jump (40)",
+        "kind": "Jump",
+        "x": 300,
+        "y": 260,
+        "clipId": "clip_player_idle",
+        "moveSpeedScale": 1,
+        "loops": true,
+        "transitions": [
+          {
+            "id": "tr_j1",
+            "toStateId": "st_hitstun",
+            "conditionType": "HitstunActive",
+            "priority": 10
+          },
+          {
+            "id": "tr_j2",
+            "toStateId": "st_idle",
+            "conditionType": "OnGround",
+            "priority": 5
+          }
+        ]
+      },
+      {
+        "id": "st_attack",
+        "name": "Light Slash (200)",
+        "kind": "Attack",
+        "x": 560,
+        "y": 70,
+        "clipId": "clip_player_slash",
+        "moveSpeedScale": 0.25,
+        "loops": false,
+        "transitions": [
+          {
+            "id": "tr_a1",
+            "toStateId": "st_hitstun",
+            "conditionType": "HitstunActive",
+            "priority": 10
+          },
+          {
+            "id": "tr_a2",
+            "toStateId": "st_idle",
+            "conditionType": "AnimFinished",
+            "priority": 3
+          }
+        ]
+      },
+      {
+        "id": "st_special_qcf",
+        "name": "QCF Hadouken (1000)",
+        "kind": "Special",
+        "x": 560,
+        "y": 190,
+        "clipId": "clip_player_slash",
+        "moveSpeedScale": 0.15,
+        "loops": false,
+        "transitions": [
+          {
+            "id": "tr_sp1",
+            "toStateId": "st_hitstun",
+            "conditionType": "HitstunActive",
+            "priority": 10
+          },
+          {
+            "id": "tr_sp2",
+            "toStateId": "st_idle",
+            "conditionType": "AnimFinished",
+            "priority": 3
+          }
+        ]
+      },
+      {
+        "id": "st_guard",
+        "name": "Guard Block (120)",
+        "kind": "Guard",
+        "x": 300,
+        "y": 370,
+        "clipId": "clip_player_idle",
+        "moveSpeedScale": 0.4,
+        "canGuard": true,
+        "loops": true,
+        "transitions": [
+          {
+            "id": "tr_g1",
+            "toStateId": "st_hitstun",
+            "conditionType": "HitstunActive",
+            "priority": 10
+          },
+          {
+            "id": "tr_g2",
+            "toStateId": "st_idle",
+            "conditionType": "OnGround",
+            "priority": 1
+          }
+        ]
+      },
+      {
+        "id": "st_hitstun",
+        "name": "Hitstun (5000)",
+        "kind": "Hitstun",
+        "x": 60,
+        "y": 370,
+        "clipId": "clip_player_idle",
+        "moveSpeedScale": 0,
+        "loops": false,
+        "transitions": [
+          {
+            "id": "tr_h1",
+            "toStateId": "st_idle",
+            "conditionType": "OnGround",
+            "priority": 1
+          }
+        ]
+      }
+    ]
+  },
+  "pages": [
+    {
+      "pageIndex": 0,
+      "name": "Explain FSM & Plugins",
+      "conditions": [],
+      "triggers": [
+        {
+          "triggerType": "OnInteract",
+          "executionMode": "Coroutine",
+          "commands": [
+            {
+              "id": "g_fsm_1",
+              "type": "ShowText",
+              "speaker": "Hướng dẫn Plugins & Visual FSM",
+              "text": "1) Mở Plugins & Kits (F10) để chọn 1 trong 5 bộ công cụ thể loại: Action RPG, Platformer, Run & Gun, 2.5D Beat'em Up hoặc Đối kháng 2D.",
+              "position": "Bottom",
+              "typewriterSpeed": 48
+            },
+            {
+              "id": "g_fsm_2",
+              "type": "ShowText",
+              "speaker": "Trình biên tập Visual FSM",
+              "text": "2) Chọn NPC này trong Editor rồi nhấn nút Visual FSM ở Inspector phải để chỉnh sửa sơ đồ State Machine (Idle, Walk, Attack, Special 236+J, Guard).",
+              "position": "Bottom",
+              "typewriterSpeed": 48
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

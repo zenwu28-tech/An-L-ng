@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 2,
+  "name": "MakerForge Engine Guide",
+  "folderName": "DemoGuideProject",
+  "activeMapId": "guide_01_hub",
+  "baseWidth": 832,
+  "baseHeight": 576,
+  "tileSize": 32,
+  "startMapId": "guide_01_hub",
+  "updatedAt": "2026-12-11T10:30:36.257Z"
+}

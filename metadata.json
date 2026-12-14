@@ -1,0 +1,6 @@
+{
+  "name": "MakerForge 2D",
+  "description": "Hybrid 2D Game Engine combining RPG Maker visual eventing and custom database workflows with GameMaker free pixel physics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

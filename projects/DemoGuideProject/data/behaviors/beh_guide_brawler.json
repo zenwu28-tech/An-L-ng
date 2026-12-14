@@ -1,0 +1,35 @@
+{
+  "behaviorId": "beh_guide_brawler",
+  "name": "Guide: 2.5D Beat'em Up & Fighter",
+  "pages": [
+    {
+      "pageIndex": 0,
+      "name": "2.5D & Fighting Tips",
+      "conditions": [],
+      "triggers": [
+        {
+          "triggerType": "OnInteract",
+          "executionMode": "Coroutine",
+          "commands": [
+            {
+              "id": "g_br_1",
+              "type": "ShowText",
+              "speaker": "Hướng dẫn 2.5D & Đối kháng",
+              "text": "Map này dùng BeltScroller25D: đi sâu lên/xuống theo trục Z, nhấn Space để nhảy theo độ cao Z (có bóng đổ dưới đất), nhấn J để chém theo tầng Z-Lane.",
+              "position": "Bottom",
+              "typewriterSpeed": 48
+            },
+            {
+              "id": "g_br_2",
+              "type": "ShowText",
+              "speaker": "Hitbox Zoom & Chế độ Đối kháng",
+              "text": "Vào Sprite2D -> Director Timeline để dùng Zoom 1x-8x chỉnh Hitstop, Hitstun, Launch VZ. Đổi Map Mode sang ArenaFighter2D để bật Pushbox, Đỡ lùi & Motion 236+J!",
+              "position": "Bottom",
+              "typewriterSpeed": 48
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

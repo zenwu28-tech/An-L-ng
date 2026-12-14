@@ -1,0 +1,35 @@
+{
+  "behaviorId": "beh_guide_tiles",
+  "name": "Guide: Map, Layers & Lighting",
+  "pages": [
+    {
+      "pageIndex": 0,
+      "name": "Explain Map Systems",
+      "conditions": [],
+      "triggers": [
+        {
+          "triggerType": "OnInteract",
+          "executionMode": "Coroutine",
+          "commands": [
+            {
+              "id": "g_tile_1",
+              "type": "ShowText",
+              "speaker": "Hướng dẫn Bản đồ & Y-Sort",
+              "text": "1) Layer Render Pass: Chia thành Ground (nền), YSort (vật thể tự xếp trước/sau theo trục Y) và Overhead (tán cây/mái nhà).",
+              "position": "Bottom",
+              "typewriterSpeed": 48
+            },
+            {
+              "id": "g_tile_2",
+              "type": "ShowText",
+              "speaker": "Hướng dẫn Camera & Ánh sáng",
+              "text": "2) Nhấn đúp chuột vào Canvas hoặc Map Properties để cấu hình Parallax, Fog Layer, PointLight và Camera Deadzone.",
+              "position": "Bottom",
+              "typewriterSpeed": 48
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

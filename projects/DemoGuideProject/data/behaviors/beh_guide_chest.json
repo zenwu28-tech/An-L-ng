@@ -1,0 +1,62 @@
+{
+  "behaviorId": "beh_guide_chest",
+  "name": "Guide Chest (SelfSwitch Demo)",
+  "pages": [
+    {
+      "pageIndex": 0,
+      "name": "Closed Chest",
+      "conditions": [],
+      "triggers": [
+        {
+          "triggerType": "OnInteract",
+          "executionMode": "Coroutine",
+          "commands": [
+            {
+              "id": "g_ch_1",
+              "type": "CallJson",
+              "filePath": "data/cutscenes/guide_reward.json",
+              "parameters": {
+                "rewardGold": "150"
+              }
+            },
+            {
+              "id": "g_ch_2",
+              "type": "ControlSelfSwitch",
+              "targetInstanceId": "Self",
+              "key": "A",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageIndex": 1,
+      "name": "Already Opened",
+      "conditions": [
+        {
+          "scope": "SelfSwitch",
+          "key": "A",
+          "operator": "Equals",
+          "value": true
+        }
+      ],
+      "triggers": [
+        {
+          "triggerType": "OnInteract",
+          "executionMode": "Coroutine",
+          "commands": [
+            {
+              "id": "g_ch_3",
+              "type": "ShowText",
+              "speaker": "Rương mẫu (Page 2)",
+              "text": "Self Switch A đã bật nên Behavior tự chuyển sang Page 2 — rương sẽ không thưởng lại vàng nữa.",
+              "position": "Bottom",
+              "typewriterSpeed": 48
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

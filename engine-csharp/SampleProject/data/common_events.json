@@ -1,0 +1,87 @@
+[
+  {
+    "id": "ce_unlock_dash_reward",
+    "name": "Unlock Dash Reward Sequence",
+    "trigger": "None",
+    "switchKey": "",
+    "commands": [
+      {
+        "type": "IfCondition",
+        "sourceType": "Switch",
+        "key": "dash_unlocked",
+        "operator": "Equals",
+        "compareValue": "false",
+        "thenCommands": [
+          {
+            "type": "ControlSwitches",
+            "switchKey": "dash_unlocked",
+            "endSwitchKey": "",
+            "operation": "On"
+          },
+          {
+            "type": "RunPluginCommand",
+            "commandId": "UnlockDash",
+            "parameters": {
+              "speed": "460",
+              "cooldown": "0.75"
+            }
+          },
+          {
+            "type": "Wait",
+            "seconds": 0.25,
+            "frames": 0
+          },
+          {
+            "type": "ShowText",
+            "speaker": "System",
+            "faceId": "icon_20",
+            "position": "Middle",
+            "typewriterSpeed": 50,
+            "text": "New Ability Unlocked: Wind Dash! Hold LeftShift while moving to burst forward."
+          }
+        ],
+        "elseCommands": []
+      }
+    ]
+  },
+  {
+    "id": "ce_heal_sanctuary",
+    "name": "Sanctuary Full Restore",
+    "trigger": "None",
+    "switchKey": "",
+    "commands": [
+      {
+        "type": "TintScreen",
+        "color": "#38bdf8",
+        "intensity": 0.25,
+        "duration": 0.35,
+        "waitForCompletion": false
+      },
+      {
+        "type": "ControlVariables",
+        "variableKey": "player_hp",
+        "operation": "Set",
+        "operandType": "Constant",
+        "value": "100"
+      },
+      {
+        "type": "PlaySE",
+        "audioId": "assets/audio/sfx/heal.wav",
+        "volume": 0.9,
+        "pitch": 1.0
+      },
+      {
+        "type": "Wait",
+        "seconds": 0.3,
+        "frames": 0
+      },
+      {
+        "type": "TintScreen",
+        "color": "#000000",
+        "intensity": 0.0,
+        "duration": 0.3,
+        "waitForCompletion": false
+      }
+    ]
+  }
+]

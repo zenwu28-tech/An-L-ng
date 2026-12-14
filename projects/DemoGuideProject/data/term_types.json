@@ -1,0 +1,34 @@
+{
+  "elements": [
+    "Physical",
+    "Fire",
+    "Ice",
+    "Lightning"
+  ],
+  "weaponTypes": [
+    "Sword",
+    "Staff",
+    "Bow",
+    "Dagger"
+  ],
+  "skillTypes": [
+    "Melee",
+    "Arcane",
+    "Passive"
+  ],
+  "entityTags": [
+    "player",
+    "enemy",
+    "hazard",
+    "interactable",
+    "projectile"
+  ],
+  "terms": {
+    "hpLabel": "HP",
+    "currencyUnit": "Gold",
+    "interactPrompt": "Press Space or E to continue",
+    "confirmLabel": "Confirm",
+    "cancelLabel": "Cancel",
+    "gameOverText": "You have fallen in battle."
+  }
+}

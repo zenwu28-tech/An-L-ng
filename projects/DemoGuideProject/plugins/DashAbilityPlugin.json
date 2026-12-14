@@ -1,0 +1,10 @@
+{
+  "id": "plugin_dash_ability",
+  "name": "Dash Ability System",
+  "version": "1.1.0",
+  "author": "MakerForge Core",
+  "enabled": true,
+  "defaultSpeed": 460,
+  "defaultCooldown": 0.8,
+  "unlockedAtStart": false
+}

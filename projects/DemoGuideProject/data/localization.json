@@ -1,0 +1,38 @@
+{
+  "defaultLocale": "vi",
+  "activeLocale": "vi",
+  "supportedLocales": [
+    {
+      "code": "vi",
+      "name": "Tiếng Việt (Gốc)"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "ja",
+      "name": "日本語"
+    }
+  ],
+  "entries": [
+    {
+      "key": "guide_welcome_title",
+      "category": "ui",
+      "sourceText": "Hướng dẫn Tính năng MakerForge",
+      "translations": {
+        "en": "MakerForge Engine Feature Guide",
+        "ja": "MakerForge エンジン機能ガイド"
+      }
+    },
+    {
+      "key": "guide_fsm_tip",
+      "category": "dialogue",
+      "sourceText": "Mở Plugins & Kits (F10) để chuyển nhanh 5 thể loại 2D & 2.5D.",
+      "translations": {
+        "en": "Open Plugins & Kits (F10) to switch across 5 2D & 2.5D genres.",
+        "ja": "Plugins & Kits (F10) で5つの2D/2.5Dジャンルを即座に切り替えられます。"
+      }
+    }
+  ]
+}
